@@ -26,6 +26,7 @@ from s3prl.upstream.wav2vec2.wav2vec2_model import (
     compute_mask_indices,
     index_put,
 )
+from s3prl.util.literal_expr import literal_expr
 
 logger = logging.getLogger(__name__)
 
@@ -226,7 +227,7 @@ class Data2VecAudioModel(torch.nn.Module):
         super().__init__()
         self.cfg = cfg
 
-        feature_enc_layers = eval(cfg.conv_feature_layers)
+        feature_enc_layers = literal_expr(cfg.conv_feature_layers)
         self.extractor_embed = feature_enc_layers[-1][0]
 
         self.ema = None
@@ -416,7 +417,7 @@ class Data2VecAudioModel(torch.nn.Module):
         def _conv_out_length(input_length, kernel_size, stride):
             return torch.floor((input_length - kernel_size) / stride + 1)
 
-        conv_cfg_list = eval(self.cfg.conv_feature_layers)
+        conv_cfg_list = literal_expr(self.cfg.conv_feature_layers)
 
         for i in range(len(conv_cfg_list)):
             input_lengths = _conv_out_length(

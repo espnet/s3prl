@@ -30,6 +30,7 @@ from ..wav2vec2.wav2vec2_model import (
     get_available_activation_fns,
 )
 from ..wav2vec.wav2vec_model import norm_block
+from s3prl.util.literal_expr import literal_expr
 # isort: on
 # fmt: on
 
@@ -344,7 +345,7 @@ class MultiresHubertModel(torch.nn.Module):
         super().__init__()
         logger.info(f"HubertModel Config: {cfg}")
 
-        feature_enc_layers = eval(cfg.conv_feature_layers)  # noqa
+        feature_enc_layers = literal_expr(cfg.conv_feature_layers)
         self.embed = feature_enc_layers[-1][0]
 
         self.feature_extractor = ConvFeatureExtractionModel(
@@ -377,7 +378,7 @@ class MultiresHubertModel(torch.nn.Module):
 
         # For decide the override encoder layers, so that the layer number is not equally distributed
         if cfg.override_encoder_layers != "":
-            self.override_encoder_layers = eval(cfg.override_encoder_layers)
+            self.override_encoder_layers = literal_expr(cfg.override_encoder_layers)
             assert (
                 len(self.override_encoder_layers) % 2 == 1
             ), "must be odd number of layers if specify detailed layers"

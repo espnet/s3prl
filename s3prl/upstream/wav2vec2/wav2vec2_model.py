@@ -19,6 +19,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch import Tensor
 
+from s3prl.util.literal_expr import literal_expr
+
 logger = logging.getLogger(__name__)
 
 
@@ -810,7 +812,7 @@ class MultiheadAttention(nn.Module):
             if x is None:
                 return None
             if isinstance(x, str):
-                x = eval(x)
+                x = literal_expr(x)
             return x
 
         xformers_att_config = eval_str_dict(xformers_att_config)
@@ -2325,7 +2327,7 @@ class Wav2Vec2Model(nn.Module):
         super().__init__()
         self.cfg = cfg
 
-        feature_enc_layers = eval(cfg.conv_feature_layers)
+        feature_enc_layers = literal_expr(cfg.conv_feature_layers)
         self.embed = feature_enc_layers[-1][0]
 
         self.feature_extractor = ConvFeatureExtractionModel(
@@ -2585,7 +2587,7 @@ class Wav2Vec2Model(nn.Module):
         def _conv_out_length(input_length, kernel_size, stride):
             return torch.floor((input_length - kernel_size) / stride + 1)
 
-        conv_cfg_list = eval(self.cfg.conv_feature_layers)
+        conv_cfg_list = literal_expr(self.cfg.conv_feature_layers)
 
         for i in range(len(conv_cfg_list)):
             input_lengths = _conv_out_length(

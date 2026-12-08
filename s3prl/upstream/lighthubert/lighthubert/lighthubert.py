@@ -14,6 +14,8 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+from s3prl.util.literal_expr import literal_expr
+
 from .modules.fairseq_modules import GradMultiply
 from .modules.scaling_linear import SLinear
 from .modules.scaling_multihead import SMHA
@@ -448,7 +450,7 @@ class LightHuBERT(nn.Module):
         logger.info(f"LightHuBERT Config: {cfg}")
         self.cfg = cfg
 
-        feature_enc_layers = eval(cfg.conv_feature_layers)  # noqa
+        feature_enc_layers = literal_expr(cfg.conv_feature_layers)
         self.embed = feature_enc_layers[-1][0]
 
         self.feature_extractor = ConvFeatureExtractionModel(

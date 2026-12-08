@@ -6,6 +6,8 @@ Author: Heng-Jui Chang (https://github.com/vectominist)
 import torch
 from torch import nn
 
+from s3prl.util.literal_expr import literal_expr
+
 from .module import (
     ConvFeatureExtractionModel,
     GradMultiply,
@@ -88,7 +90,7 @@ class DistillerModel(nn.Module):
 
         self.config = config
 
-        self.conv_layers = eval(config.extractor_conv_feature_layers)
+        self.conv_layers = literal_expr(config.extractor_conv_feature_layers)
         feat_emb_dim = self.conv_layers[-1][0]
         self.feature_extractor = ConvFeatureExtractionModel(
             self.conv_layers,
