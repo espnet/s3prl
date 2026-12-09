@@ -17,6 +17,7 @@
    audio_info
    benchmark
    download
+   literal_expr
    override
    pseudo_data
    seed

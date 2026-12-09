@@ -1,0 +1,45 @@
+literal\_expr
+=============
+
+**(s3prl.util.literal_expr)**
+
+.. automodule:: s3prl.util.literal_expr
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Any
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. autoclass:: Any
+   :member-order: bysource
+   :members:
+   :undoc-members:
+   :inherited-members: torch.nn.Module,nn.Module,Module
+   :show-inheritance:
+
+
+
+
+
+
+
+literal_expr
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. autofunction:: literal_expr
+
+
+
+
+
