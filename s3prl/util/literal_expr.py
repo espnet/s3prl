@@ -125,3 +125,7 @@ def literal_expr(source: str) -> Any:
         return _Evaluator().value(tree.body)[0]
     except RecursionError as e:
         raise ValueError(f"nested more than {MAX_DEPTH} levels") from e
+    except (TypeError, OverflowError) as e:
+        # an unhashable set member or dict key, or a repeat count that does
+        # not fit in an index
+        raise ValueError(f"not a literal expression: {source[:80]!r}") from e
