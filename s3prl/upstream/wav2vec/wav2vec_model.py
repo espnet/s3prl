@@ -16,6 +16,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from s3prl.util.literal_expr import literal_expr
+
 from ..wav2vec2.wav2vec2_model import (
     ChoiceEnum,
     Fp32GroupNorm,
@@ -584,7 +586,7 @@ class Wav2VecModel(torch.nn.Module):
         else:
             raise Exception("unknown activation " + cfg.activation)
 
-        feature_enc_layers = eval(cfg.conv_feature_layers)
+        feature_enc_layers = literal_expr(cfg.conv_feature_layers)
         self.feature_extractor = ConvFeatureExtractionModel(
             conv_layers=feature_enc_layers,
             dropout=0.0,
@@ -642,7 +644,7 @@ class Wav2VecModel(torch.nn.Module):
 
         def make_aggregator():
             if cfg.aggregator == "cnn":
-                agg_layers = eval(cfg.conv_aggregator_layers)
+                agg_layers = literal_expr(cfg.conv_aggregator_layers)
                 agg_dim = agg_layers[-1][0]
                 feature_aggregator = ConvAggegator(
                     conv_layers=agg_layers,

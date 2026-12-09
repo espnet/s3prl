@@ -14,6 +14,8 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+from s3prl.util.literal_expr import literal_expr
+
 from ..wav2vec2.wav2vec2_model import (
     EXTRACTOR_MODE_CHOICES,
     LAYER_TYPE_CHOICES,
@@ -288,7 +290,7 @@ class HubertModel(torch.nn.Module):
         super().__init__()
         logger.info(f"HubertModel Config: {cfg}")
 
-        feature_enc_layers = eval(cfg.conv_feature_layers)  # noqa
+        feature_enc_layers = literal_expr(cfg.conv_feature_layers)
         self.embed = feature_enc_layers[-1][0]
 
         self.feature_extractor = ConvFeatureExtractionModel(

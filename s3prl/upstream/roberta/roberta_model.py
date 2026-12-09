@@ -22,6 +22,7 @@ from s3prl.upstream.wav2vec2.wav2vec2_model import (
     get_available_activation_fns,
 )
 from s3prl.upstream.wav2vec2.wav2vec2_model import quant_noise as apply_quant_noise_
+from s3prl.util.literal_expr import literal_expr
 
 logger = logging.getLogger(__name__)
 
@@ -559,7 +560,7 @@ def gen_parser_from_dataclass(
                 if x is None:
                     return None
                 if isinstance(x, str):
-                    x = eval(x)
+                    x = literal_expr(x)
                 try:
                     return list(map(type, x))
                 except TypeError:
